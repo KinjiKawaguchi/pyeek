@@ -1,0 +1,32 @@
+/* 教科書。プレイグラウンドと同じ配色を使うが、読み進める前提なので
+   横幅を狭くとり、カードを並べるのではなく縦に流す。 */
+
+.learn-page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 20px 80px;
+}
+
+.learn-page__header {
+  margin-bottom: 32px;
+}
+
+.learn-page__kicker {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  color: #7d55c9;
+  background: #fff;
+  border: 2px solid #e6dbfa;
+  padding: 5px 14px;
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+}
+
+.learn-page__title {
+  font-weight: 900;
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
+  margin: 0.5em 0 0;
+  line-height: 1.4;
+}
