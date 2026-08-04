@@ -71,7 +71,7 @@
   margin: 0 0 18px;
   padding: 12px 16px;
   background: #f7f5ff;
-  border-left: 4px solid #b79cf0;
+  border-left: 4px solid var(--focus-ring);
   border-radius: 0 8px 8px 0;
   font-weight: 600;
 }

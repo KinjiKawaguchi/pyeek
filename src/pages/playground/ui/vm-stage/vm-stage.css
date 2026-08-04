@@ -46,13 +46,13 @@
 
 .vm-stage__code-tab--active {
   background: #efe9fb;
-  border-color: #b79cf0;
+  border-color: var(--focus-ring);
   color: var(--ink);
   font-weight: 700;
 }
 
 .vm-stage__code-tab:focus-visible {
-  outline: 3px solid #b79cf0;
+  outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
@@ -83,7 +83,7 @@
 }
 
 .player-controls__btn:focus-visible {
-  outline: 3px solid #b79cf0;
+  outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
