@@ -258,15 +258,13 @@
   justify-content: center;
 }
 
+/* 枠と幅は親の .stack-view が持つ。ここは文字だけ。 */
 .stack-view__empty {
-  flex: none;
-  width: 160px;
+  margin: 0;
   color: #69749d;
   font-weight: 600;
+  font-size: 0.85rem;
   text-align: center;
-  padding: 14px;
-  border: 2px dashed var(--line);
-  border-radius: 12px;
 }
 
 .stack-view__plate {

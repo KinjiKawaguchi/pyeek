@@ -15,7 +15,7 @@ export function VariableView({ variables, justStored, justLoaded }: VariableView
     return (
       <div className="variable-view variable-view--empty">
         <p className="variable-view__title">名前</p>
-        <p className="variable-view__empty">（まだ何も入っていません）</p>
+        <p className="variable-view__empty">（まだ空）</p>
       </div>
     );
   }
