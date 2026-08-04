@@ -32,8 +32,8 @@ test.describe("スタックマシンVMの再生 E2E", () => {
     }
 
     // スタック表示に値が積まれていることを確認
-    // (.stack-view__plate で値の積み重ねを検証)
-    const stackPlates = page.locator(".stack-view__plate");
+    // (.stack-machine__plate で値の積み重ねを検証)
+    const stackPlates = page.locator(".stack-machine__plate");
     const plateCount = await stackPlates.count();
     expect(plateCount).toBeGreaterThan(0);
 
