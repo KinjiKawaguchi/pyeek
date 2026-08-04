@@ -30,14 +30,26 @@ function useLeavingItems(stack: StackItem[]): StackItem[] {
 
 export interface StackViewProps {
   stack: StackItem[];
+  // 直前の命令が積んだ数。どれが今できた値なのかを示す。
+  pushedCount?: number;
+  // 次の命令が取る数。上から何枚が次に消えるのかを予告する。
+  poppingCount?: number;
 }
 
-export function StackView({ stack }: StackViewProps) {
+export function StackView({ stack, pushedCount = 0, poppingCount = 0 }: StackViewProps) {
   const leaving = useLeavingItems(stack);
 
   if (stack.length === 0 && leaving.length === 0) {
-    return <p className="stack-view__empty">（スタックは空）</p>;
+    return (
+      <div className="stack-view stack-view--empty">
+        <p className="stack-view__empty">（スタックは空）</p>
+      </div>
+    );
   }
+
+  // 表示は上下が逆（配列の末尾が一番上）。上から pushedCount 枚が今できた値、
+  // poppingCount 枚が次に取られる値。
+  const plates = [...stack].reverse();
 
   return (
     <div className="stack-view" aria-live="polite">
@@ -46,11 +58,24 @@ export function StackView({ stack }: StackViewProps) {
           {item.label}
         </div>
       ))}
-      {[...stack].reverse().map((item) => (
-        <div className="stack-view__plate" key={item.id}>
-          {item.label}
-        </div>
-      ))}
+      {plates.map((item, position) => {
+        // 今できた値であり、かつ次に取られる値でもあることがある。片方だけを
+        // 示すと、次に消える範囲が実際より狭く見えてしまう。
+        const isFresh = position < pushedCount;
+        const isNext = position < poppingCount;
+        // ラベルは取られる範囲の一番下に一つだけ置く。
+        const isTakeLabel = isNext && position === poppingCount - 1;
+        return (
+          <div
+            className={`stack-view__plate${isFresh ? " stack-view__plate--fresh" : ""}${
+              isNext ? " stack-view__plate--next" : ""
+            }${isTakeLabel ? " stack-view__plate--take-label" : ""}`}
+            key={item.id}
+          >
+            {item.label}
+          </div>
+        );
+      })}
     </div>
   );
 }

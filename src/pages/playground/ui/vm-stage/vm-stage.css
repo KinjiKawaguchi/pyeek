@@ -140,6 +140,48 @@
   font-size: 0.9rem;
 }
 
+/* 取り出した値から新しい値ができたときだけ出す。スタックの前後を見比べても
+   「何と何から」その値になったのかは読み取れないため、式で見せる。 */
+.vm-stage__calculation {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 4px;
+  padding: 8px 12px;
+  background: var(--paper-2);
+  border: 2px solid #ffd84d;
+  border-radius: 10px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-weight: 700;
+  font-size: 1.05rem;
+  align-self: flex-start;
+}
+
+.vm-stage__calculation-operand {
+  color: #5a3fa0;
+}
+
+.vm-stage__calculation-op,
+.vm-stage__calculation-eq {
+  color: var(--ink-soft);
+}
+
+.vm-stage__calculation-result {
+  color: #a9540b;
+  background: #fdeeda;
+  border-radius: 6px;
+  padding: 1px 8px;
+}
+
+/* 二つの置き場を並べる。スタックだけを描くと、STORE で消えた値が LOAD で
+   湧いて出るように見えるため、名前の側も一緒に見せる。 */
+.vm-stage__memory {
+  flex: none;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
 .vm-stage__truncated-banner {
   background: #fff4e8;
   border: 2px solid #ffd3a8;
@@ -186,7 +228,7 @@
 
 .stack-view {
   flex: none;
-  width: 160px;
+  width: 150px;
   min-height: 160px;
   display: flex;
   flex-direction: column;
@@ -195,6 +237,25 @@
   border: 2px solid var(--line);
   border-radius: 12px;
   background: #fff;
+  position: relative;
+}
+
+/* 上から積んで上から取ることが、並びだけでは伝わらないので明示する。 */
+.stack-view::before {
+  content: "計算の途中を置く場所";
+  position: absolute;
+  top: -11px;
+  left: 10px;
+  padding: 0 6px;
+  background: var(--paper-2);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.stack-view--empty {
+  justify-content: center;
 }
 
 .stack-view__empty {
@@ -224,6 +285,109 @@
   opacity: 0.35;
   border-style: dashed;
   animation: none;
+}
+
+/* いまの命令が積んだもの。どれが新しくできた値かを示す。 */
+.stack-view__plate--fresh {
+  background: #fdeeda;
+  border-color: #d9a05b;
+  color: #a9540b;
+  box-shadow: 0 0 0 3px #ffd84d;
+}
+
+/* 次の命令が取るもの。消えたあとに知らせても因果が追えないので先に示す。 */
+.stack-view__plate--next {
+  border-style: dashed;
+  border-color: #7d55c9;
+  position: relative;
+}
+
+.stack-view__plate--take-label::after {
+  content: "次に取る";
+  position: absolute;
+  right: calc(100% + 6px);
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #7d55c9;
+  white-space: nowrap;
+}
+
+/* 名前の置き場。スタックと対になる。 */
+.variable-view {
+  flex: none;
+  min-width: 132px;
+  padding: 12px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.variable-view--empty {
+  color: var(--ink-soft);
+}
+
+.variable-view__title {
+  margin: 0 0 8px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+}
+
+.variable-view__empty {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #69749d;
+}
+
+.variable-view__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.variable-view__row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  background: #f7f5ff;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.9rem;
+}
+
+/* 値がスタックからここへ移った／ここからスタックへ出た瞬間を示す。 */
+.variable-view__row--stored {
+  background: #fdeeda;
+  box-shadow: 0 0 0 3px #ffd84d;
+}
+
+.variable-view__row--loaded {
+  background: #e4f7ec;
+  box-shadow: 0 0 0 3px #b9e8cd;
+}
+
+.variable-view__name {
+  font-weight: 700;
+  color: #176dbb;
+}
+
+.variable-view__arrow {
+  color: var(--ink-soft);
+  font-weight: 700;
+}
+
+.variable-view__value {
+  font-weight: 700;
+  color: #5a3fa0;
 }
 
 @keyframes plate-pop {

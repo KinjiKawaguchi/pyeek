@@ -8,6 +8,7 @@ import { simulateStack } from "../../model/vm-stage/stack-sim";
 import "./vm-stage.css";
 import { PlayerControls } from "./player-controls";
 import { StackView } from "./stack-view";
+import { VariableView } from "./variable-view";
 
 const PLAY_INTERVAL_MS = 900;
 
@@ -197,6 +198,17 @@ export function VmStage() {
   }
 
   const stack = currentStep?.stackAfter ?? [];
+  // 次に何枚取られるかを先に見せる。スタックは「上から取る」場所なので、
+  // 消えたあとに知らせても因果が追えない。
+  const nextStep = steps[currentIndex + 1];
+  const variables = currentStep?.variables ?? [];
+  const storeName = currentStep?.instr.opname.startsWith("STORE_")
+    ? currentStep.instr.argrepr
+    : undefined;
+  const loadName =
+    currentStep?.instr.opname.startsWith("LOAD_") && currentStep.variables.length > 0
+      ? currentStep.instr.argrepr
+      : undefined;
 
   const handleTogglePlay = () => {
     if (currentIndex >= steps.length - 1) {
@@ -257,12 +269,36 @@ export function VmStage() {
               {currentStep.iteration != null ? (
                 <span className="vm-stage__iteration-badge">{currentStep.iteration}周目</span>
               ) : null}
+              {currentStep.calculation ? (
+                <span className="vm-stage__calculation">
+                  <span className="vm-stage__calculation-operand">
+                    {currentStep.calculation.left}
+                  </span>
+                  <span className="vm-stage__calculation-op">
+                    {currentStep.calculation.operator}
+                  </span>
+                  <span className="vm-stage__calculation-operand">
+                    {currentStep.calculation.right}
+                  </span>
+                  <span className="vm-stage__calculation-eq">=</span>
+                  <span className="vm-stage__calculation-result">
+                    {currentStep.calculation.result}
+                  </span>
+                </span>
+              ) : null}
             </>
           ) : (
             <span className="vm-stage__current-note">▶ を押すと実行が始まります</span>
           )}
         </div>
-        <StackView stack={stack} />
+        <div className="vm-stage__memory">
+          <StackView
+            stack={stack}
+            pushedCount={currentStep?.pushedCount ?? 0}
+            poppingCount={nextStep?.poppedCount ?? 0}
+          />
+          <VariableView variables={variables} justStored={storeName} justLoaded={loadName} />
+        </div>
       </div>
     </section>
   );
