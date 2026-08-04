@@ -12,6 +12,7 @@ export interface LearnToken {
 }
 
 export interface LearnInstruction {
+  offset: number;
   opname: string;
   arg: string;
   line: number | null;
@@ -30,6 +31,17 @@ export interface MachineCode {
 // 機械語を用意してある演算。生成時に対象へ加えた分だけがここに並ぶ。
 export type MachineCodeOperator = "+" | "*";
 
+// 止まった段階。tokenize が通らなければ切り分け、通って ast.parse で
+// 落ちれば組み立て。
+export type ErrorStage = "tokenize" | "parse";
+
+export interface LearnError {
+  key: string;
+  source: string;
+  stage: ErrorStage;
+  output: string;
+}
+
 export interface LearnFixtures {
   source: string;
   pythonVersion: string;
@@ -38,6 +50,7 @@ export interface LearnFixtures {
   ast: { dump: string };
   instructions: LearnInstruction[];
   machineCode: Record<MachineCodeOperator, MachineCode>;
+  errors: LearnError[];
 }
 
 export const LEARN_FIXTURES: LearnFixtures = {
@@ -116,51 +129,61 @@ export const LEARN_FIXTURES: LearnFixtures = {
   },
   instructions: [
     {
+      offset: 0,
       opname: "RESUME",
       arg: "",
       line: 0,
     },
     {
+      offset: 2,
       opname: "LOAD_CONST",
       arg: "2",
       line: 1,
     },
     {
+      offset: 4,
       opname: "STORE_NAME",
       arg: "n",
       line: 1,
     },
     {
+      offset: 6,
       opname: "LOAD_CONST",
       arg: "3",
       line: 2,
     },
     {
+      offset: 8,
       opname: "LOAD_CONST",
       arg: "4",
       line: 2,
     },
     {
+      offset: 10,
       opname: "LOAD_NAME",
       arg: "n",
       line: 2,
     },
     {
+      offset: 12,
       opname: "BINARY_OP",
       arg: "*",
       line: 2,
     },
     {
+      offset: 16,
       opname: "BINARY_OP",
       arg: "+",
       line: 2,
     },
     {
+      offset: 20,
       opname: "STORE_NAME",
       arg: "total",
       line: 2,
     },
     {
+      offset: 22,
       opname: "RETURN_CONST",
       arg: "None",
       line: 2,
@@ -266,4 +289,20 @@ export const LEARN_FIXTURES: LearnFixtures = {
       ],
     },
   },
+  errors: [
+    {
+      key: "syntax",
+      source: "total = 3 + 4 *",
+      stage: "parse",
+      output:
+        'File "e1.py", line 1\n    total = 3 + 4 *\n                   ^\nSyntaxError: invalid syntax',
+    },
+    {
+      key: "unterminated",
+      source: "total = 'abc",
+      stage: "tokenize",
+      output:
+        'File "e2.py", line 1\n    total = \'abc\n            ^\nSyntaxError: unterminated string literal (detected at line 1)',
+    },
+  ],
 } as const;

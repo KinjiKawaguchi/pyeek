@@ -35,6 +35,12 @@ MACHINE_CODE_TARGETS = {
 # 「型を調べている」ところまで届かない。
 MACHINE_CODE_HEAD = 11
 
+# 止まる場所が違う二例。前者は切り分けを通って組み立てで、後者は切り分けで失敗する。
+ERROR_SAMPLES = [
+    {"key": "syntax", "source": "total = 3 + 4 *\n", "filename": "e1.py"},
+    {"key": "unterminated", "source": "total = 'abc\n", "filename": "e2.py"},
+]
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = REPO_ROOT / "src" / "pages" / "learn" / "config" / "fixtures.ts"
 
@@ -58,6 +64,8 @@ def collect_instructions() -> list[dict]:
     for instr in dis.Bytecode(code):
         instructions.append(
             {
+                # バイトオフセット。命令の一意な識別子として使える。
+                "offset": instr.offset,
                 "opname": instr.opname,
                 "arg": instr.argrepr,
                 "line": instr.positions.lineno if instr.positions else None,
@@ -69,6 +77,45 @@ def collect_instructions() -> list[dict]:
 def collect_ast() -> dict:
     tree = ast.parse(SOURCE)
     return {"dump": ast.dump(tree, indent=1)}
+
+
+def collect_errors() -> list[dict]:
+    """止まる場所が違う二例を、実際に実行して出力ごと集める。
+
+    どの段階で止まったかは推測せず、tokenize が通るかどうかで判定する。
+    通らなければ切り分けの段階、通って ast.parse で落ちれば組み立ての段階。
+    """
+    import tempfile
+
+    samples = []
+    for sample in ERROR_SAMPLES:
+        source = sample["source"]
+        try:
+            list(tokenize.generate_tokens(io.StringIO(source).readline))
+            stage = "parse"
+        except (tokenize.TokenError, IndentationError, SyntaxError):
+            stage = "tokenize"
+
+        with tempfile.TemporaryDirectory() as workdir:
+            script = Path(workdir) / sample["filename"]
+            script.write_text(source, encoding="utf-8")
+            completed = subprocess.run(
+                [sys.executable, str(script)],
+                capture_output=True,
+                text=True,
+                cwd=workdir,
+            )
+        # 出力に出る絶対パスは環境依存なので、ファイル名だけに詰める
+        output = completed.stderr.replace(str(script), sample["filename"]).strip()
+        samples.append(
+            {
+                "key": sample["key"],
+                "source": source.rstrip("\n"),
+                "stage": stage,
+                "output": output,
+            }
+        )
+    return samples
 
 
 def find_python_binary() -> Path:
@@ -125,6 +172,7 @@ export interface LearnToken {{
 }}
 
 export interface LearnInstruction {{
+  offset: number;
   opname: string;
   arg: string;
   line: number | null;
@@ -143,6 +191,17 @@ export interface MachineCode {{
 // 機械語を用意してある演算。生成時に対象へ加えた分だけがここに並ぶ。
 export type MachineCodeOperator = {operators};
 
+// 止まった段階。tokenize が通らなければ切り分け、通って ast.parse で
+// 落ちれば組み立て。
+export type ErrorStage = "tokenize" | "parse";
+
+export interface LearnError {{
+  key: string;
+  source: string;
+  stage: ErrorStage;
+  output: string;
+}}
+
 export interface LearnFixtures {{
   source: string;
   pythonVersion: string;
@@ -151,10 +210,25 @@ export interface LearnFixtures {{
   ast: {{ dump: string }};
   instructions: LearnInstruction[];
   machineCode: Record<MachineCodeOperator, MachineCode>;
+  errors: LearnError[];
 }}
 
 export const LEARN_FIXTURES: LearnFixtures = {body} as const;
 """
+
+
+def format_output() -> None:
+    """生成した TypeScript を biome に通す。JSON のままではキーが引用符付きで、
+    リポジトリのフォーマット規則に合わないため。"""
+    completed = subprocess.run(
+        ["npx", "biome", "check", "--write", str(OUTPUT)],
+        capture_output=True,
+        text=True,
+        cwd=REPO_ROOT,
+    )
+    if completed.returncode != 0:
+        print("[learn-fixtures] biome での整形に失敗しました", file=sys.stderr)
+        print(completed.stderr, file=sys.stderr)
 
 
 def main() -> None:
@@ -167,14 +241,18 @@ def main() -> None:
         "ast": collect_ast(),
         "instructions": collect_instructions(),
         "machineCode": collect_machine_code(binary),
+        "errors": collect_errors(),
     }
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(render(payload), encoding="utf-8")
+    format_output()
     print(f"[learn-fixtures] {OUTPUT.relative_to(REPO_ROOT)} を更新しました")
     print(f"  Python {payload['pythonVersion']} ({payload['platform']})")
     print(f"  トークン {len(payload['tokens'])}個 / 命令 {len(payload['instructions'])}個")
     for operator, code in payload["machineCode"].items():
         print(f"  {operator} → {code['symbol']} 先頭{len(code['instructions'])}命令")
+    for sample in payload["errors"]:
+        print(f"  エラー {sample['key']}: {sample['stage']} で停止")
 
 
 if __name__ == "__main__":

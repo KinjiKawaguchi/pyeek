@@ -1,7 +1,7 @@
 "use client";
 
 import { AnalysisProvider } from "../model/analysis-store";
-import { AstIntro, AstReference, AstStage } from "./ast-stage";
+import { AstReference, AstStage } from "./ast-stage";
 import { BytecodeStage, OpcodeReference } from "./bytecode-stage";
 import { Editor } from "./editor";
 import { ErrorsBanner } from "./errors-banner";
@@ -39,7 +39,6 @@ export function PlaygroundWorkbench({ initialSource }: PlaygroundWorkbenchProps)
       <TokenStage />
       <TokenReference />
       <TokenLegend />
-      <AstIntro />
       <AstStage />
       <AstReference />
       <BytecodeStage />

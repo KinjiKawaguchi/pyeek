@@ -9,7 +9,7 @@ import "./ast-stage.css";
 import { AstNodeCard } from "./ast-node-card";
 import { AstNodeReadout } from "./ast-node-readout";
 
-// 導入デモ（AstIntro）の結びから、実際の構文木へスクロールで繋ぐための目印。
+// 外から構文木へスクロールで繋ぐための目印。
 export const AST_STAGE_ELEMENT_ID = "ast-stage";
 
 const COL_WIDTH = 132;

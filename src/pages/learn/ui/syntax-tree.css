@@ -1,0 +1,52 @@
+/* 構文木。題材が固定なので座標も固定で、SVG をそのまま置く。 */
+
+.tree {
+  margin: 0 0 16px;
+  padding: 12px;
+  background: #f7f5ff;
+  border-radius: 12px;
+  overflow-x: auto;
+}
+
+.tree__svg {
+  display: block;
+  width: 100%;
+  min-width: 420px;
+  max-width: 540px;
+  margin: 0 auto;
+  height: auto;
+}
+
+.tree__edge {
+  stroke: #b3aad4;
+  stroke-width: 2;
+}
+
+.tree__box {
+  fill: var(--paper-2);
+  stroke-width: 2;
+}
+
+.tree__box--op {
+  fill: #fde3e3;
+  stroke: #ce1616;
+}
+
+.tree__box--value {
+  fill: #fdeeda;
+  stroke: #a25a12;
+}
+
+.tree__box--name {
+  fill: #e2f0fd;
+  stroke: #176dbb;
+}
+
+.tree__label {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 15px;
+  font-weight: 700;
+  fill: var(--ink);
+  text-anchor: middle;
+  dominant-baseline: central;
+}

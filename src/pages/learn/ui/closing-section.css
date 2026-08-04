@@ -1,0 +1,76 @@
+/* 結び。冒頭の二行を置き直して閉じ、試す場所へ送る。 */
+
+.closing {
+  margin-top: 28px;
+  padding: 28px 22px;
+  background: var(--paper-2);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.closing__source {
+  display: inline-block;
+  text-align: left;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  padding: 14px 22px;
+  margin: 0 0 20px;
+  background: #f7f5ff;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+}
+
+.closing__turn {
+  font-weight: 800;
+  font-size: 1.15rem;
+  line-height: 1.9;
+  margin: 0 0 24px;
+}
+
+.closing__link {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #5a4200;
+  background: #ffd84d;
+  border-radius: 999px;
+  padding: 13px 28px;
+  text-decoration: none;
+  box-shadow: 0 3px 0 rgba(180, 140, 0, 0.5);
+  transition:
+    transform 0.1s,
+    box-shadow 0.1s;
+}
+
+.closing__link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 rgba(180, 140, 0, 0.5);
+}
+
+.closing__link:focus-visible {
+  outline: 3px solid #b79cf0;
+  outline-offset: 3px;
+}
+
+.closing__notes {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.closing__notes p {
+  margin: 0 0 8px;
+  line-height: 1.8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .closing__link {
+    transition: none;
+  }
+}
