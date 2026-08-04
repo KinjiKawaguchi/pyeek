@@ -1,0 +1,55 @@
+/* エラーの二例。入力と出力を並べ、止まった段階を添える。 */
+
+.errors__case {
+  padding: 16px;
+  margin-bottom: 16px;
+  background: #f7f5ff;
+  border-radius: 12px;
+}
+
+.errors__source {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.95rem;
+  padding: 10px 14px;
+  margin: 0 0 10px;
+  background: var(--paper-2);
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+.errors__output {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  padding: 12px 14px;
+  margin: 0 0 10px;
+  background: #2b2450;
+  color: #ffb4b4;
+  border-radius: 8px;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.section .errors__meaning {
+  margin: 0 0 6px;
+  font-weight: 700;
+}
+
+.errors__stage {
+  display: inline-block;
+  margin-left: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #1c7a4a;
+  background: #e4f7ec;
+  border: 2px solid #b9e8cd;
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+
+.section .errors__explanation {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}

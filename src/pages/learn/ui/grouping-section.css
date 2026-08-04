@@ -1,0 +1,90 @@
+/* 二とおりの計算を並べて、答えが割れることを見せる。 */
+
+.grouping__routes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 560px) {
+  .grouping__routes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.grouping__route {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 120px;
+  padding: 14px 10px;
+  border: 2px dashed var(--line);
+  border-radius: 14px;
+  background: #fbfaff;
+}
+
+.grouping__route--open {
+  justify-content: flex-start;
+  border-style: solid;
+  background: var(--paper-2);
+  animation: grouping-in 0.3s ease-out both;
+}
+
+.section .grouping__route-label {
+  margin: 0 0 6px;
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+.section .grouping__step {
+  margin: 0;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+.section .grouping__answer {
+  margin: 8px 0 0;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 1.6rem;
+  font-weight: 700;
+  padding: 4px 18px;
+  background: #fdeeda;
+  border: 2px solid #a25a12;
+  border-radius: 12px;
+}
+
+.grouping__after {
+  animation: grouping-in 0.3s ease-out both;
+}
+
+.grouping__question {
+  font-weight: 800;
+  font-size: 1.05rem;
+  padding: 12px 16px;
+  background: #fffaea;
+  border: 2px solid #ffd84d;
+  border-radius: 10px;
+}
+
+@keyframes grouping-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grouping__route--open,
+  .grouping__after {
+    animation: none;
+  }
+}
