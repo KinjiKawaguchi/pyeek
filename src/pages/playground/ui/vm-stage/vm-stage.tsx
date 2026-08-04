@@ -2,12 +2,12 @@
 
 import { type ReactNode, useCallback, useEffect, useMemo, useReducer, useState } from "react";
 import { codePathKey, flattenCodeObjs, instrRange } from "@/entities/source-link";
+import { StackMachineView } from "@/widgets/stack-machine-view";
 import { easyOpLabel } from "../../config/bytecode-stage/labels";
 import { useAnalysis } from "../../model/analysis-store";
 import { simulateStack } from "../../model/vm-stage/stack-sim";
 import "./vm-stage.css";
 import { PlayerControls } from "./player-controls";
-import { StackView } from "./stack-view";
 
 const PLAY_INTERVAL_MS = 900;
 
@@ -197,6 +197,13 @@ export function VmStage() {
   }
 
   const stack = currentStep?.stackAfter ?? [];
+  // 次に何枚取られるかを先に見せる。スタックは上から取る場所なので、
+  // 消えたあとに知らせても因果が追えない。
+  const nextStep = steps[currentIndex + 1];
+  // STORE / LOAD で値が名前とのあいだを行き来したことを示す。
+  const touchedName = currentStep?.instr.opname.match(/^(STORE|LOAD)_/)
+    ? currentStep.instr.argrepr
+    : undefined;
 
   const handleTogglePlay = () => {
     if (currentIndex >= steps.length - 1) {
@@ -262,7 +269,15 @@ export function VmStage() {
             <span className="vm-stage__current-note">▶ を押すと実行が始まります</span>
           )}
         </div>
-        <StackView stack={stack} />
+        <StackMachineView
+          stack={stack}
+          names={currentStep?.variables ?? []}
+          freshCount={currentStep?.pushedCount ?? 0}
+          poppingCount={nextStep?.poppedCount ?? 0}
+          touchedName={touchedName}
+          calculation={currentStep?.calculation}
+          emptyLabel="（スタックは空）"
+        />
       </div>
     </section>
   );
