@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { decodeSharedSource, LabPage } from "@/pages/lab";
+import { decodeSharedSource, PlaygroundPage } from "@/pages/playground";
 
 interface PageProps {
   searchParams: Promise<{ code?: string | string[] }>;
@@ -25,5 +25,5 @@ export default async function Page({ searchParams }: PageProps) {
   const sharedSource =
     typeof code === "string" ? (decodeSharedSource(code) ?? undefined) : undefined;
 
-  return <LabPage initialSource={sharedSource} />;
+  return <PlaygroundPage initialSource={sharedSource} />;
 }

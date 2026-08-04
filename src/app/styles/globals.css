@@ -41,18 +41,18 @@ h3 {
   font-family: var(--font-heading), sans-serif;
 }
 
-.lab-page {
+.playground-page {
   max-width: 1000px;
   margin: 0 auto;
   padding: 24px 16px 70px;
 }
 
-.lab-page__header {
+.playground-page__header {
   text-align: center;
   margin-bottom: 22px;
 }
 
-.lab-page__top-bar {
+.playground-page__top-bar {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -61,7 +61,7 @@ h3 {
   margin-bottom: 12px;
 }
 
-.lab-page__kicker {
+.playground-page__kicker {
   display: inline-block;
   font-weight: 700;
   font-size: 0.8rem;
@@ -74,14 +74,14 @@ h3 {
   box-shadow: var(--shadow);
 }
 
-.lab-page__title {
+.playground-page__title {
   font-weight: 900;
   font-size: clamp(1.8rem, 5.5vw, 2.8rem);
   margin: 0.1em 0 0.2em;
   line-height: 1.3;
 }
 
-.lab-page__zap {
+.playground-page__zap {
   display: inline-block;
   background: #c99400;
   color: #5a4200;
@@ -94,7 +94,7 @@ h3 {
   box-shadow: 3px 3px 0 rgba(180, 140, 0, 0.25);
 }
 
-.lab-page__lead {
+.playground-page__lead {
   color: var(--ink-soft);
   font-weight: 500;
   max-width: 40em;
@@ -174,7 +174,7 @@ h3 {
 
 @media (max-width: 560px) {
   /* デスクトップでは position:fixed で右上に固定するが、モバイルでは
-     .lab-page__top-bar 内で PYEEK バッジと横並びの通常フローに戻す */
+     .playground-page__top-bar 内で PYEEK バッジと横並びの通常フローに戻す */
   .github-actions {
     position: static;
   }

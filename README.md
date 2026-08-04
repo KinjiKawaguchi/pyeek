@@ -58,13 +58,13 @@ Next.js（App Router）+ TypeScript。ディレクトリ構成は
 ```
 src/
 ├── app/                    # Next.js App Router ルート（.nx.tsx/.nx.ts、next.config.ts の pageExtensions）
-├── pages/lab/              # 唯一のページ。4段（token/ast/bytecode/vm-stage）が同居
+├── pages/playground/              # 唯一のページ。4段（token/ast/bytecode/vm-stage）が同居
 ├── entities/source-link/   # ドメインモデル: SrcRange/Token/AstNode/Instr の対応関係
 └── shared/api/             # Pyodide とのブリッジ（PyeekBridge）
 ```
 
 - 解析セッションの状態（source/result/mode/selectedRange）は
-  `pages/lab/model/analysis-store.tsx`
+  `pages/playground/model/analysis-store.tsx`
 - FSD 構造は `pnpm fsd`（[steiger](https://github.com/feature-sliced/steiger)）で
   検証する。lefthook pre-commit にも組み込み済み
 - Python 側の実装は `py/pyeek_core.py` 一本。ブラウザでは
