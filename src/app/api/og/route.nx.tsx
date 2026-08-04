@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { DEFAULT_SOURCE, decodeSharedSource } from "@/pages/lab";
+import { DEFAULT_SOURCE, decodeSharedSource } from "@/pages/playground";
 
 const TAGLINE = "Python が動くまでを見るラボ";
 const MAX_PREVIEW_LINES = 6;
