@@ -16,7 +16,7 @@ export function GapOpening({ source, machineCode }: GapOpeningProps) {
   const [isRevealed, setIsRevealed] = useState(false);
 
   return (
-    <section className="gap" aria-label="読めるものと、読めないもの">
+    <section className="section gap" aria-label="読めるものと、読めないもの">
       <p className="gap__lead">こういうプログラムがあります。</p>
 
       <pre className="gap__source">{source.trimEnd()}</pre>
@@ -71,7 +71,7 @@ export function GapOpening({ source, machineCode }: GapOpeningProps) {
           </div>
         </div>
       ) : (
-        <button type="button" className="gap__reveal-button" onClick={() => setIsRevealed(true)}>
+        <button type="button" className="section__button" onClick={() => setIsRevealed(true)}>
           コンピュータが実行しているものを見る
         </button>
       )}
