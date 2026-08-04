@@ -18,7 +18,11 @@ export function LearnPage() {
     <main className="learn-page">
       <header className="learn-page__header">
         <span className="learn-page__kicker">PYEEK</span>
-        <h1 className="learn-page__title">書いた文字は、実行されていない</h1>
+        <h1 className="learn-page__title">Python が動くまで</h1>
+        <p className="learn-page__lead">
+          書いた文字が、コンピュータの実行できる形になるまでを順に追います。
+          題材は短いプログラムひとつです。
+        </p>
       </header>
 
       <GapOpening source={LEARN_FIXTURES.source} machineCode={LEARN_FIXTURES.machineCode["+"]} />

@@ -15,7 +15,7 @@ export function ClosingSection() {
         機械語になっていたのは、これを読む側でした。
       </p>
 
-      <Link className="closing__link" href="/">
+      <Link className="section__button section__button--accent" href="/">
         自分で書いて試してみる
       </Link>
 

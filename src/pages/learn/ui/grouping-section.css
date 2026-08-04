@@ -33,28 +33,6 @@
   animation: grouping-in 0.3s ease-out both;
 }
 
-.grouping__try {
-  font-family: inherit;
-  font-weight: 700;
-  font-size: 0.92rem;
-  color: #fff;
-  background: #7d55c9;
-  border: none;
-  border-radius: 999px;
-  padding: 11px 18px;
-  cursor: pointer;
-  box-shadow: 0 3px 0 rgba(90, 60, 150, 0.4);
-}
-
-.grouping__try:hover {
-  transform: translateY(-2px);
-}
-
-.grouping__try:focus-visible {
-  outline: 3px solid #b79cf0;
-  outline-offset: 3px;
-}
-
 .section .grouping__route-label {
   margin: 0 0 6px;
   font-weight: 700;
@@ -108,9 +86,5 @@
   .grouping__route--open,
   .grouping__after {
     animation: none;
-  }
-
-  .grouping__try:hover {
-    transform: none;
   }
 }

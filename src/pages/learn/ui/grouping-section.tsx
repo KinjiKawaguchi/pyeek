@@ -75,7 +75,11 @@ function RouteColumn({ route, isOpen, onOpen }: RouteColumnProps) {
   if (!isOpen) {
     return (
       <div className="grouping__route">
-        <button type="button" className="grouping__try" onClick={() => onOpen(route.id)}>
+        <button
+          type="button"
+          className="section__button section__button--compact"
+          onClick={() => onOpen(route.id)}
+        >
           {route.action}
         </button>
       </div>

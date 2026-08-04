@@ -1,13 +1,5 @@
 /* 冒頭の対比。機械語は読ませるためではなく、読めないことを見せるために置く。 */
 
-.gap {
-  background: var(--paper-2);
-  border: 2px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: 24px 22px;
-}
-
 .gap__lead {
   margin: 0 0 14px;
   font-weight: 600;
@@ -41,39 +33,6 @@
   border-radius: 5px;
   padding: 1px 5px;
   color: var(--ink);
-}
-
-.gap__reveal-button {
-  display: block;
-  width: 100%;
-  font-family: inherit;
-  font-weight: 700;
-  font-size: 1rem;
-  color: #fff;
-  background: #7d55c9;
-  border: none;
-  border-radius: 999px;
-  padding: 14px 20px;
-  cursor: pointer;
-  box-shadow: 0 3px 0 rgba(90, 60, 150, 0.4);
-  transition:
-    transform 0.1s,
-    box-shadow 0.1s;
-}
-
-.gap__reveal-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 5px 0 rgba(90, 60, 150, 0.4);
-}
-
-.gap__reveal-button:active {
-  transform: translateY(1px);
-  box-shadow: 0 1px 0 rgba(90, 60, 150, 0.4);
-}
-
-.gap__reveal-button:focus-visible {
-  outline: 3px solid #b79cf0;
-  outline-offset: 3px;
 }
 
 .gap__reveal {
@@ -136,9 +95,5 @@
 @media (prefers-reduced-motion: reduce) {
   .gap__reveal {
     animation: none;
-  }
-
-  .gap__reveal-button {
-    transition: none;
   }
 }

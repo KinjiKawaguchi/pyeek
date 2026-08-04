@@ -8,6 +8,7 @@
 }
 
 .learn-page__header {
+  text-align: center;
   margin-bottom: 32px;
 }
 
@@ -27,8 +28,16 @@
 .learn-page__title {
   font-weight: 900;
   font-size: clamp(1.6rem, 5vw, 2.4rem);
-  margin: 0.5em 0 0;
+  margin: 0.4em 0 0.3em;
   line-height: 1.4;
+}
+
+.learn-page__lead {
+  color: var(--ink-soft);
+  font-weight: 500;
+  line-height: 1.9;
+  max-width: 30em;
+  margin: 0 auto;
 }
 
 /* 各節に共通の枠。節ごとの固有スタイルは同名の css に置く。 */
@@ -70,6 +79,9 @@
   border-radius: 0 8px 8px 0;
 }
 
+/* 次を開くボタン。教科書は同じ操作を各節で繰り返すため、見た目は一つに
+   揃えて、幅と色の違いだけをモディファイアで持つ。 */
+
 .section__button {
   display: block;
   width: 100%;
@@ -83,10 +95,31 @@
   padding: 14px 20px;
   margin-top: 8px;
   cursor: pointer;
+  text-align: center;
+  text-decoration: none;
   box-shadow: 0 3px 0 rgba(90, 60, 150, 0.4);
   transition:
     transform 0.1s,
     box-shadow 0.1s;
+}
+
+/* 二択を横に並べる場所で使う。幅いっぱいに広げない。 */
+.section__button--compact {
+  display: inline-block;
+  width: auto;
+  font-size: 0.92rem;
+  padding: 11px 18px;
+  margin-top: 0;
+}
+
+/* 結びからプレイグラウンドへ送る導線。読み進める操作とは色で分ける。 */
+.section__button--accent {
+  display: inline-block;
+  width: auto;
+  color: #5a4200;
+  background: #ffd84d;
+  padding: 13px 28px;
+  box-shadow: 0 3px 0 rgba(180, 140, 0, 0.5);
 }
 
 .section__button:hover {
@@ -94,9 +127,17 @@
   box-shadow: 0 5px 0 rgba(90, 60, 150, 0.4);
 }
 
+.section__button--accent:hover {
+  box-shadow: 0 5px 0 rgba(180, 140, 0, 0.5);
+}
+
 .section__button:active {
   transform: translateY(1px);
   box-shadow: 0 1px 0 rgba(90, 60, 150, 0.4);
+}
+
+.section__button--accent:active {
+  box-shadow: 0 1px 0 rgba(180, 140, 0, 0.5);
 }
 
 .section__button:focus-visible {
