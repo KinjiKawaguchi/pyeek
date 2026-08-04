@@ -1,11 +1,11 @@
 import { expect, type Page } from "@playwright/test";
 
 /**
- * ページを開き、Pyodide の初期化完了（Python バージョンバッジの表示）まで待つ。
- * 各テストの冒頭で呼ぶ共通セットアップ。
+ * プレイグラウンドを開き、Pyodide の初期化完了（Python バージョンバッジの表示）
+ * まで待つ。各テストの冒頭で呼ぶ共通セットアップ。
  */
 export async function gotoAndWaitForPyodide(page: Page): Promise<void> {
-  await page.goto("/", { waitUntil: "networkidle" });
+  await page.goto("/playground", { waitUntil: "networkidle" });
   await expect(page.locator("text=/^Python \\d+\\.\\d+\\.\\d+$/")).toBeVisible({
     timeout: 30_000,
   });

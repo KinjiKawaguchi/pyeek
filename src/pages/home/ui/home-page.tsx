@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ROUTES } from "@/shared/config";
 import "./home-page.css";
 
 // 入口。Pyeek が何を見せるアプリなのかを示して、二つの入り方へ分ける。
@@ -20,7 +21,7 @@ export function HomePage() {
       </header>
 
       <div className="home__doors">
-        <Link className="home__door home__door--learn" href="/learn">
+        <Link className="home__door home__door--learn" href={ROUTES.learn}>
           <span className="home__door-emoji">📖</span>
           <span className="home__door-title">はじめて見る</span>
           <span className="home__door-desc">
@@ -30,7 +31,7 @@ export function HomePage() {
           <span className="home__door-action">道のりを見る</span>
         </Link>
 
-        <Link className="home__door home__door--playground" href="/playground">
+        <Link className="home__door home__door--playground" href={ROUTES.playground}>
           <span className="home__door-emoji">🔬</span>
           <span className="home__door-title">自分で試す</span>
           <span className="home__door-desc">

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ROUTES } from "@/shared/config";
 import { LEARN_FIXTURES } from "../config/fixtures";
 import "./closing-section.css";
 
@@ -15,7 +16,7 @@ export function ClosingSection() {
         機械語になっていたのは、これを読む側でした。
       </p>
 
-      <Link className="section__button section__button--accent" href="/">
+      <Link className="section__button section__button--accent" href={ROUTES.playground}>
         自分で書いて試してみる
       </Link>
 
