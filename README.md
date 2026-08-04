@@ -58,7 +58,8 @@ Next.js（App Router）+ TypeScript。ディレクトリ構成は
 ```
 src/
 ├── app/                    # Next.js App Router ルート（.nx.tsx/.nx.ts、next.config.ts の pageExtensions）
-├── pages/playground/              # 唯一のページ。4段（token/ast/bytecode/vm-stage）が同居
+├── pages/learn/                  # 教科書（/learn）。固定の題材で流れを追う。Pyodide 不要
+├── pages/playground/             # プレイグラウンド（/）。4段が同居
 ├── entities/source-link/   # ドメインモデル: SrcRange/Token/AstNode/Instr の対応関係
 └── shared/api/             # Pyodide とのブリッジ（PyeekBridge）
 ```
