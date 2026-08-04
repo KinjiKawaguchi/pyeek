@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.0.0](https://github.com/KinjiKawaguchi/pyeek/compare/v1.8.0...v2.0.0) (2026-08-04)
+
+
+### ⚠ BREAKING CHANGES
+
+* プレイグラウンドを /playground へ移し、ルートに入口を置く ([#48](https://github.com/KinjiKawaguchi/pyeek/issues/48))
+
+### Features
+
+* プレイグラウンドを /playground へ移し、ルートに入口を置く ([#48](https://github.com/KinjiKawaguchi/pyeek/issues/48)) ([c0caf7a](https://github.com/KinjiKawaguchi/pyeek/commit/c0caf7a26717c3d8dc11d956642c8d56b8191442))
+
 ## [1.8.0](https://github.com/KinjiKawaguchi/pyeek/compare/v1.7.0...v1.8.0) (2026-08-04)
 
 
