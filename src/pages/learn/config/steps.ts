@@ -8,17 +8,53 @@ export interface StackStep {
   readonly label: string;
   // 積み上がっているもの。左が下、右が上。
   readonly stack: readonly string[];
-  // その段で起きたことの補足。無い段は null。
-  readonly note: string | null;
+  // その段で行われた計算。何と何からその値になったのかは、積み上がりの
+  // 前後を見比べても読み取れないため式で示す。無い段は null。
+  readonly calculation: string | null;
+  // その時点で名前にしまわれているもの。積み上げる場所とは別の置き場が
+  // あることを見せないと、n の中身が湧いて出たように見える。
+  readonly variables: readonly { readonly name: string; readonly value: string }[];
+  // 直前の動きで中身が出入りした名前。null なら動きなし。
+  readonly touchedName: string | null;
 }
 
+// 一行目の n = 2 は済んでいる前提で、二行目だけを追う。
+const N_IS_2 = [{ name: "n", value: "2" }] as const;
+
 export const STACK_STEPS: readonly StackStep[] = [
-  { label: "3 を出す", stack: ["3"], note: null },
-  { label: "4 を出す", stack: ["3", "4"], note: null },
-  { label: "n の中身を出す", stack: ["3", "4", "2"], note: null },
-  { label: "かける", stack: ["3", "8"], note: "上の二つを取り、8 を積む" },
-  { label: "たす", stack: ["11"], note: "上の二つを取り、11 を積む" },
-  { label: "total にしまう", stack: [], note: null },
+  { label: "3 を出す", stack: ["3"], calculation: null, variables: N_IS_2, touchedName: null },
+  { label: "4 を出す", stack: ["3", "4"], calculation: null, variables: N_IS_2, touchedName: null },
+  {
+    label: "n の中身を出す",
+    stack: ["3", "4", "2"],
+    calculation: null,
+    variables: N_IS_2,
+    touchedName: "n",
+  },
+  {
+    label: "かける",
+    stack: ["3", "8"],
+    calculation: "4 × 2 = 8",
+    variables: N_IS_2,
+    touchedName: null,
+  },
+  {
+    label: "たす",
+    stack: ["11"],
+    calculation: "3 + 8 = 11",
+    variables: N_IS_2,
+    touchedName: null,
+  },
+  {
+    label: "total にしまう",
+    stack: [],
+    calculation: null,
+    variables: [
+      { name: "n", value: "2" },
+      { name: "total", value: "11" },
+    ],
+    touchedName: "total",
+  },
 ];
 
 // 最長一致だけで説明できる例。切り方の規則を一つに保つため、

@@ -1,15 +1,94 @@
 /* 積み上げ。横に並べると「上から取る」が読めないので、縦に積む。 */
 
+/* 積む場所と、名前の置き場を並べる。二つあることが分かれば、
+   「n の中身を出す」で値が湧いて出たようには見えなくなる。 */
+.stacking__stage {
+  display: flex;
+  gap: 12px;
+  align-items: stretch;
+  margin-bottom: 14px;
+}
+
 .stacking__board {
+  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
-  min-height: 230px;
+  min-height: 250px;
   padding: 16px;
-  margin-bottom: 14px;
   background: #f7f5ff;
   border-radius: 12px;
+}
+
+.stacking__names {
+  flex: none;
+  width: 132px;
+  padding: 14px 12px;
+  background: var(--paper-2);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+}
+
+.section .stacking__names-title {
+  margin: 0 0 8px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+}
+
+.stacking__names-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stacking__name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #f7f5ff;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.92rem;
+  transition: background 0.2s;
+}
+
+/* その動きで中身が出入りした名前。 */
+.stacking__name--touched {
+  background: #fdeeda;
+  box-shadow: 0 0 0 3px #ffd84d;
+}
+
+.stacking__name-key {
+  font-weight: 700;
+  color: #176dbb;
+}
+
+.stacking__name-value {
+  font-weight: 700;
+  color: #a25a12;
+}
+
+@media (max-width: 560px) {
+  .stacking__stage {
+    flex-direction: column;
+  }
+
+  .stacking__names {
+    width: auto;
+  }
+
+  .stacking__names-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
 }
 
 .stacking__pile {
@@ -57,11 +136,16 @@
   text-align: center;
 }
 
-.stacking__note {
-  display: block;
-  font-weight: 500;
-  font-size: 0.85rem;
-  color: var(--ink-soft);
+.stacking__calculation {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 5px 12px;
+  background: var(--paper-2);
+  border: 2px solid #ffd84d;
+  border-radius: 8px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-weight: 700;
+  font-size: 0.95rem;
 }
 
 .stacking__after {
@@ -92,5 +176,9 @@
   .stacking__value,
   .stacking__after {
     animation: none;
+  }
+
+  .stacking__name {
+    transition: none;
   }
 }
