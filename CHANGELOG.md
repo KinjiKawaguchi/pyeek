@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.0](https://github.com/KinjiKawaguchi/pyeek/compare/v1.7.0...v1.8.0) (2026-08-04)
+
+
+### Features
+
+* 教科書ページ /learn を追加する ([#51](https://github.com/KinjiKawaguchi/pyeek/issues/51)) ([359a824](https://github.com/KinjiKawaguchi/pyeek/commit/359a824627484b556c20fdca94198c1f442a7c9d))
+
 ## [1.7.0](https://github.com/KinjiKawaguchi/pyeek/compare/v1.6.0...v1.7.0) (2026-07-10)
 
 
