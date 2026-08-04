@@ -11,15 +11,15 @@ test.describe("入口とルーティング", () => {
     await page.goto("/", { waitUntil: "networkidle" });
 
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    await expect(page.getByRole("link", { name: /道のりを見る/ })).toBeVisible();
-    await expect(page.getByRole("link", { name: /プレイグラウンドへ/ })).toBeVisible();
+    await expect(page.getByRole("link", { name: /読んでみる/ })).toBeVisible();
+    await expect(page.getByRole("link", { name: /自分の書いたコードで試す/ })).toBeVisible();
 
     expect(errors).toHaveLength(0);
   });
 
   test("入口から教科書へ移動できること", async ({ page }) => {
     await page.goto("/", { waitUntil: "networkidle" });
-    await page.getByRole("link", { name: /道のりを見る/ }).click();
+    await page.getByRole("link", { name: /読んでみる/ }).click();
 
     await expect(page).toHaveURL(/\/learn$/);
     await expect(page.locator('section[aria-label="読めるものと、読めないもの"]')).toBeVisible();
@@ -27,7 +27,7 @@ test.describe("入口とルーティング", () => {
 
   test("入口からプレイグラウンドへ移動できること", async ({ page }) => {
     await page.goto("/", { waitUntil: "networkidle" });
-    await page.getByRole("link", { name: /プレイグラウンドへ/ }).click();
+    await page.getByRole("link", { name: /自分の書いたコードで試す/ }).click();
 
     await expect(page).toHaveURL(/\/playground$/);
   });

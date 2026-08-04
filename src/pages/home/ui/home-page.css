@@ -1,77 +1,134 @@
-/* 入口。二つの入り方を並べて選ばせる。 */
+/* 入口。主動線（教科書）を大きく、プレイグラウンドは待ち時間を添えた
+   副動線として下に置く。 */
 
 .home {
-  max-width: 860px;
+  max-width: 720px;
   margin: 0 auto;
-  padding: 48px 20px 70px;
+  padding: 28px 20px 56px;
 }
 
 .home__header {
   text-align: center;
-  margin-bottom: 36px;
+  margin-bottom: 20px;
 }
 
 .home__kicker {
   display: inline-block;
   font-weight: 700;
-  font-size: 0.8rem;
-  letter-spacing: 0.14em;
-  color: #7d55c9;
-  background: #fff;
-  border: 2px solid #e6dbfa;
-  padding: 5px 14px;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  color: var(--brand);
+  background: var(--paper-2);
+  border: 2px solid var(--accent-weak);
+  padding: 4px 13px;
   border-radius: 999px;
   box-shadow: var(--shadow);
 }
 
 .home__title {
   font-weight: 900;
-  font-size: clamp(1.8rem, 5.5vw, 2.8rem);
-  margin: 0.3em 0 0.4em;
-  line-height: 1.3;
+  font-size: clamp(1.6rem, 4.4vw, 2.3rem);
+  margin: 0.3em 0 0.35em;
+  line-height: 1.35;
+  /* 2行になるとき、行長の差を詰めて台形にしない */
+  text-wrap: balance;
 }
 
 .home__zap {
   display: inline-block;
-  background: #c99400;
-  color: #5a4200;
-  padding: 0 0.28em;
-  margin: 0.15em 0 0.15em 0.3em;
-  border-radius: 12px;
-  transform: rotate(-3deg);
-  box-shadow: 3px 3px 0 rgba(180, 140, 0, 0.25);
+  /* 濃いベタ塗りは面積が主動線より大きくなり、視線を先に奪ってしまう。
+     下半分だけのマーカーにして、文字は本文色のまま残す。 */
+  background: linear-gradient(transparent 58%, var(--highlight) 58%);
+  padding: 0 0.14em;
+  margin: 0 0 0 0.12em;
+  transform: rotate(-1.5deg);
 }
 
 .home__lead {
   color: var(--ink-soft);
   font-weight: 500;
-  line-height: 1.9;
-  max-width: 34em;
+  line-height: 1.8;
+  max-width: 30em;
   margin: 0 auto;
+  text-wrap: balance;
 }
 
-.home__doors {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-}
+/* 何を見せるアプリなのかを、文字より先に対比で伝える。 */
 
-@media (max-width: 640px) {
-  .home__doors {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-.home__door {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-  padding: 26px 24px;
+.home__preview {
   background: var(--paper-2);
   border: 2px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
+  padding: 16px 20px;
+  margin-bottom: 16px;
+}
+
+.home__preview-label {
+  margin: 0 0 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+}
+
+.home__preview-code {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 1rem;
+  line-height: 1.8;
+  margin: 0;
+  padding: 12px 16px;
+  background: #f7f5ff;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  overflow-x: auto;
+}
+
+.home__preview-machine {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.76rem;
+  line-height: 1.7;
+  margin: 0;
+  padding: 12px 16px;
+  background: #2b2450;
+  color: #a99ede;
+  border-radius: 10px;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.home__preview-gap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 0;
+}
+
+.home__preview-mark {
+  font-size: 1.1rem;
+  line-height: 1;
+  color: #b3aad4;
+}
+
+.home__preview-question {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--brand);
+}
+
+/* 主動線。初めて来た人はこちらが正解なので、単独で大きく置く。 */
+
+.home__primary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 22px 24px;
+  background: var(--paper-2);
+  border: 3px solid var(--brand);
+  border-radius: var(--radius);
+  box-shadow: 0 5px 0 rgba(90, 60, 150, 0.28);
   text-decoration: none;
   color: var(--ink);
   transition:
@@ -79,76 +136,154 @@
     box-shadow 0.12s;
 }
 
-.home__door:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 0 rgba(120, 110, 190, 0.14);
+/* タッチ端末ではタップ後にホバー状態が貼り付くため、hover が効く環境に限る。 */
+@media (hover: hover) {
+  .home__primary:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 11px 0 rgba(90, 60, 150, 0.28);
+    border-color: var(--brand-strong);
+  }
 }
 
-.home__door:focus-visible {
-  outline: 3px solid #b79cf0;
+.home__primary:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 rgba(90, 60, 150, 0.28);
+}
+
+/* リンクは見出しの中だけに置き、押せる範囲をカード全体へ広げる。
+   フォーカスリングはカードの側に出す。 */
+.home__primary-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+
+.home__primary:has(.home__primary-link:focus-visible) {
+  outline: 3px solid var(--focus-ring);
   outline-offset: 3px;
 }
 
-.home__door-emoji {
-  font-size: 1.9rem;
+.home__primary-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.home__primary-link:focus-visible {
+  outline: none;
+}
+
+.home__primary-emoji {
+  font-size: 1.5rem;
   line-height: 1;
+  margin-right: 8px;
+  vertical-align: -0.12em;
 }
 
-.home__door-title {
-  font-weight: 800;
-  font-size: 1.2rem;
-}
-
-.home__door-desc {
-  color: var(--ink-soft);
-  font-size: 0.9rem;
-  line-height: 1.8;
+.home__primary-body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
   flex: 1;
 }
 
-.home__door-action {
-  margin-top: 6px;
+.home__primary-title {
+  margin: 0;
+  font-weight: 800;
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+
+.home__primary-desc {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+  line-height: 1.8;
+}
+
+.home__primary-meta {
+  flex: none;
+  align-self: flex-start;
+  font-size: 0.75rem;
   font-weight: 700;
-  font-size: 0.92rem;
-  padding: 9px 18px;
+  color: var(--highlight-ink);
+  background: var(--highlight);
   border-radius: 999px;
+  padding: 5px 12px;
+  white-space: nowrap;
 }
 
-.home__door--learn .home__door-action {
-  color: #fff;
-  background: #7d55c9;
-  box-shadow: 0 3px 0 rgba(90, 60, 150, 0.4);
+@media (max-width: 560px) {
+  .home__primary {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 18px 18px;
+  }
 }
 
-.home__door--playground .home__door-action {
-  color: #5a4200;
-  background: #ffd84d;
-  box-shadow: 0 3px 0 rgba(180, 140, 0, 0.5);
+/* 副動線。待ち時間があるので、選ぶ前に伝える。 */
+
+.home__secondary {
+  margin-top: 18px;
+  padding: 16px 20px;
+  background: #fbfaff;
+  border: 2px dashed var(--line);
+  border-radius: 14px;
 }
 
-.home__note {
-  margin: 32px auto 0;
-  max-width: 40em;
-  text-align: center;
-  font-size: 0.86rem;
-  line-height: 1.9;
+.home__secondary-heading {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.home__secondary-link {
+  font-weight: 700;
+  color: var(--brand-strong);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.home__secondary-link:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.home__secondary-note {
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+  line-height: 1.8;
   color: var(--ink-soft);
 }
 
-.home__note code {
-  font-family: var(--font-mono), ui-monospace, monospace;
-  background: #f0ecfd;
-  border-radius: 5px;
-  padding: 1px 5px;
-  color: var(--ink);
+.home__footer {
+  margin: 28px 0 0;
+  text-align: center;
+}
+
+.home__github {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.home__github:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home__door {
+  .home__primary {
     transition: none;
   }
 
-  .home__door:hover {
+  /* 動かさない代わりに、枠と背景でホバーを伝える。 */
+  .home__primary:hover,
+  .home__primary:active {
     transform: none;
+    background: #fdfcff;
+    border-color: var(--brand-strong);
   }
 }

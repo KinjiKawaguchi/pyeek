@@ -75,7 +75,7 @@
   margin-top: 16px;
   padding: 14px 16px;
   background: #f7f5ff;
-  border-left: 4px solid #b79cf0;
+  border-left: 4px solid var(--focus-ring);
   border-radius: 0 8px 8px 0;
 }
 
@@ -141,7 +141,7 @@
 }
 
 .section__button:focus-visible {
-  outline: 3px solid #b79cf0;
+  outline: 3px solid var(--focus-ring);
   outline-offset: 3px;
 }
 

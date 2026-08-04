@@ -10,6 +10,19 @@
   --line: #e2ddf5;
   --radius: 18px;
   --shadow: 0 6px 0 rgba(120, 110, 190, 0.14);
+  /* ブランド色。ボタンやリンクの主色として全ページで使う。 */
+  --brand: #7d55c9;
+  /* 押されたとき・ホバー時など、一段濃く見せたいとき。 */
+  --brand-strong: #6b46b8;
+  /* ブランド色の淡い面。枠や下地に使う。 */
+  --accent-weak: #e6dbfa;
+  /* 強調。用途は「目を引かせたい一点」に限る（多用すると意味が薄れる）。 */
+  --highlight: #ffd84d;
+  --highlight-ink: #5a4200;
+  /* フォーカスリング。以前使っていた var(--focus-ring) は背景 --paper に対して
+     2.08:1 しかなく、WCAG 2.2 の非テキストコントラスト（3:1）に届いて
+     いなかった。この色なら 4.68:1 になる。 */
+  --focus-ring: #7d55c9;
 }
 
 * {
@@ -135,7 +148,7 @@ h3 {
 }
 
 .github-link:focus-visible {
-  outline: 3px solid #b79cf0;
+  outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
@@ -162,7 +175,7 @@ h3 {
 }
 
 .github-star:focus-visible {
-  outline: 3px solid #b79cf0;
+  outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
@@ -231,7 +244,7 @@ h3 {
 }
 
 .share-link:focus-visible {
-  outline: 3px solid #b79cf0;
+  outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
@@ -263,7 +276,7 @@ h3 {
 }
 
 .mode-btn:focus-visible {
-  outline: 3px solid #b79cf0;
+  outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
@@ -465,7 +478,7 @@ h3 {
 }
 
 .preset:focus-visible {
-  outline: 3px solid #b79cf0;
+  outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
 }
 

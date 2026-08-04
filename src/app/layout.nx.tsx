@@ -24,11 +24,22 @@ const monoFont = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  // OGP画像等、page側で組み立てる相対URLの解決基点。
   metadataBase: new URL(getSiteUrl()),
-  title: "Pyeek — Python が動くまでを見るラボ",
+  title: {
+    default: "Pyeek — Python が動くまでを見るラボ",
+    template: "%s | Pyeek",
+  },
   description:
-    "Python の字句解析・構文解析・コンパイル・実行の4段階で、同じコードがどう姿を変えていくかを本物の CPython の内部表現で可視化する教育用アプリ",
+    "書いた Python が、コンピュータの実行できる形になるまでに何度も姿を変えていく様子を、本物の CPython を動かして見せます。",
+  // 会場で配るのはトップの URL なので、全ページで OGP が出るようにする。
+  // 画像は引数なしの /api/og（既定のコードで描画される）。
+  openGraph: {
+    type: "website",
+    siteName: "Pyeek",
+    locale: "ja_JP",
+    images: ["/api/og"],
+  },
+  twitter: { card: "summary_large_image", images: ["/api/og"] },
 };
 
 export default function RootLayout({
@@ -38,25 +49,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ja" className={`${bodyFont.variable} ${headingFont.variable} ${monoFont.variable}`}>
-      <head>
-        {/* Pyodide の主要アセットをHTML解析時点でブラウザのプリロードスキャナに
-            拾わせるため、RSC側で直接 <head> に出力する(useEffectでの後付けだと
-            ハイドレーション後になり、プリロードスキャナの恩恵を受けられない)。 */}
-        <link
-          rel="preload"
-          href="/pyodide/pyodide.asm.wasm"
-          as="fetch"
-          type="application/wasm"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="preload"
-          href="/pyodide/python_stdlib.zip"
-          as="fetch"
-          type="application/zip"
-          crossOrigin="anonymous"
-        />
-      </head>
       <body>
         <NuqsAdapter>{children}</NuqsAdapter>
         <Analytics />

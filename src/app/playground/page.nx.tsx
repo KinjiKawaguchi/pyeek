@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { preload } from "react-dom";
 import { decodeSharedSource, PlaygroundPage } from "@/pages/playground";
 
 interface PageProps {
@@ -21,6 +22,12 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
 }
 
 export default async function Page({ searchParams }: PageProps) {
+  // Pyodide の主要アセットを、HTML 解析の時点でプリロードスキャナに拾わせる。
+  // ルートレイアウトに置くと、Pyodide を使わない入口や教科書にも 11.9MB の
+  // ダウンロードが乗ってしまうため、このページに限って宣言する。
+  preload("/pyodide/pyodide.asm.wasm", { as: "fetch", crossOrigin: "anonymous" });
+  preload("/pyodide/python_stdlib.zip", { as: "fetch", crossOrigin: "anonymous" });
+
   const { code } = await searchParams;
   const sharedSource =
     typeof code === "string" ? (decodeSharedSource(code) ?? undefined) : undefined;

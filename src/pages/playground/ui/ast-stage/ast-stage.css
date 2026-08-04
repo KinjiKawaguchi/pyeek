@@ -104,7 +104,7 @@
 }
 
 .ast-node:focus-visible {
-  outline: 3px solid #b79cf0;
+  outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
