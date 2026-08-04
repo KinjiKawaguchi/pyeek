@@ -1,7 +1,7 @@
 "use client";
 
 import { AnalysisProvider } from "../model/analysis-store";
-import { AstReference, AstStage } from "./ast-stage";
+import { AstIntro, AstReference, AstStage } from "./ast-stage";
 import { BytecodeStage, OpcodeReference } from "./bytecode-stage";
 import { Editor } from "./editor";
 import { ErrorsBanner } from "./errors-banner";
@@ -39,6 +39,7 @@ export function LabWorkbench({ initialSource }: LabWorkbenchProps) {
       <TokenStage />
       <TokenReference />
       <TokenLegend />
+      <AstIntro />
       <AstStage />
       <AstReference />
       <BytecodeStage />

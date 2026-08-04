@@ -9,6 +9,9 @@ import "./ast-stage.css";
 import { AstNodeCard } from "./ast-node-card";
 import { AstNodeReadout } from "./ast-node-readout";
 
+// 導入デモ（AstIntro）の結びから、実際の構文木へスクロールで繋ぐための目印。
+export const AST_STAGE_ELEMENT_ID = "ast-stage";
+
 const COL_WIDTH = 132;
 const ROW_HEIGHT = 90;
 const NODE_WIDTH = 118;
@@ -31,7 +34,7 @@ export function AstStage() {
 
   if (!root || !layout) {
     return (
-      <section className="card" aria-label="構文木">
+      <section className="card" id={AST_STAGE_ELEMENT_ID} aria-label="構文木">
         <p className="card__title">
           <span className="card__emoji">🌳</span> 構文木（AST）
         </p>
@@ -55,7 +58,7 @@ export function AstStage() {
   };
 
   return (
-    <section className="card" aria-label="構文木">
+    <section className="card" id={AST_STAGE_ELEMENT_ID} aria-label="構文木">
       <p className="card__title">
         <span className="card__emoji">🌳</span> 構文木（AST）
         <span className="ast-stage__hint">
