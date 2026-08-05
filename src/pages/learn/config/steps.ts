@@ -1,63 +1,7 @@
 // 教科書の各節で使う、生成データ以外の題材。
 //
-// 積み上げの様子だけは CPython の出力から直接は得られない（dis は命令列を
-// 返すが、評価スタックの中身は返さない）。プレイグラウンドの simulateStack が
-// 命令列から組み立てているものと同じ結果を、ここに固定で持つ。
-
-import type { StackCalculation } from "@/widgets/stack-machine-view";
-
-export interface StackStep {
-  readonly label: string;
-  // 積み上がっているもの。左が下、右が上。
-  readonly stack: readonly string[];
-  // その段で行われた計算。何と何からその値になったのかは、積み上がりの
-  // 前後を見比べても読み取れないため式で示す。無い段は null。
-  readonly calculation: StackCalculation | null;
-  // その時点で名前にしまわれているもの。積み上げる場所とは別の置き場が
-  // あることを見せないと、n の中身が湧いて出たように見える。
-  readonly variables: readonly { readonly name: string; readonly value: string }[];
-  // 直前の動きで中身が出入りした名前。null なら動きなし。
-  readonly touchedName: string | null;
-}
-
-// 一行目の n = 2 は済んでいる前提で、二行目だけを追う。
-const N_IS_2 = [{ name: "n", value: "2" }] as const;
-
-export const STACK_STEPS: readonly StackStep[] = [
-  { label: "3 を出す", stack: ["3"], calculation: null, variables: N_IS_2, touchedName: null },
-  { label: "4 を出す", stack: ["3", "4"], calculation: null, variables: N_IS_2, touchedName: null },
-  {
-    label: "n の中身を出す",
-    stack: ["3", "4", "2"],
-    calculation: null,
-    variables: N_IS_2,
-    touchedName: "n",
-  },
-  {
-    label: "かける",
-    stack: ["3", "8"],
-    calculation: { left: "4", operator: "×", right: "2", result: "8" },
-    variables: N_IS_2,
-    touchedName: null,
-  },
-  {
-    label: "たす",
-    stack: ["11"],
-    calculation: { left: "3", operator: "+", right: "8", result: "11" },
-    variables: N_IS_2,
-    touchedName: null,
-  },
-  {
-    label: "total にしまう",
-    stack: [],
-    calculation: null,
-    variables: [
-      { name: "n", value: "2" },
-      { name: "total", value: "11" },
-    ],
-    touchedName: "total",
-  },
-];
+// 積み上げの様子だけは model/stacking-frames.ts が持つ。あちらは動かして
+// 見せるための組み立てを伴うため、こちらの読み切りの題材とは分ける。
 
 // 最長一致だけで説明できる例。切り方の規則を一つに保つため、
 // 例外の要る組（not / noty など）は入れない。

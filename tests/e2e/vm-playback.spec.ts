@@ -31,8 +31,8 @@ test.describe("スタックマシンVMの再生 E2E", () => {
       );
     }
 
-    // スタック表示に値が積まれていることを確認
-    // (.stack-machine__plate で値の積み重ねを検証)
+    // スタックマシンの表示に値が現れていることを確認
+    // (.stack-machine__plate は積まれているものと手元のものの両方を指す)
     const stackPlates = page.locator(".stack-machine__plate");
     const plateCount = await stackPlates.count();
     expect(plateCount).toBeGreaterThan(0);
@@ -49,6 +49,85 @@ test.describe("スタックマシンVMの再生 E2E", () => {
     // ステップカウンタがリセット（0 の行まで戻る、プログレス表示で確認）
     // リセット直後はボタンが disabled になる可能性もあるので、状態を確認
     await expect(rewindBtn).toBeDisabled();
+
+    expect(errors).toHaveLength(0);
+  });
+
+  test("かけ算は 取る→計算する→積む の3回に分かれ、一度に一つだけ動く", async ({ page }) => {
+    const errors = collectPageErrors(page);
+    await gotoAndWaitForPyodide(page);
+
+    await page
+      .locator("button.preset", { hasText: /^n = 4/ })
+      .first()
+      .click();
+    await expect(page.locator("textarea")).toHaveValue(/n = 4/);
+    await expect(page.locator(".tok__val", { hasText: "total" })).toBeVisible();
+
+    const forward = page.locator("button:has-text('1つ進む ▶')");
+    const progress = page.locator(".player-controls__progress");
+    const held = page.locator(".stack-machine__plate--held");
+    const piled = page.locator(".stack-machine__pile .stack-machine__plate");
+    const note = page.locator(".vm-stage__current-note");
+
+    // 3 * n の BINARY_OP まで送る（9コマ目が「上から 2 つ取る」）。
+    for (let i = 0; i < 9; i++) {
+      await forward.click();
+      await expect(progress).toContainText(new RegExp(`^${i + 1} \\/`));
+    }
+
+    // 取り出したものは手元に移り、取られなかった 2 は積まれたまま待つ。
+    // ここを飛ばすと、値が消えて別の値が湧いたようにしか見えない。
+    await expect(note).toHaveText("上から 2 つ取る");
+    await expect(held).toHaveText(["3", "4"]);
+    await expect(piled).toHaveText(["2"]);
+
+    // 計算のコマ。何と何からその値になったのかは、積み上がりの前後を
+    // 見比べても読み取れないため式で示す。
+    await forward.click();
+    await expect(note).toHaveText("3 * 4 を計算する");
+    await expect(page.locator(".stack-machine__calculation")).toHaveText("3*4=12");
+    await expect(held).toHaveText(["12"]);
+    await expect(piled).toHaveText(["2"]);
+
+    // 積むコマ。ここで初めて積み上がりが変わる。
+    await forward.click();
+    await expect(note).toHaveText("12 を積む");
+    await expect(held).toHaveCount(0);
+    await expect(piled).toHaveText(["12", "2"]);
+
+    expect(errors).toHaveLength(0);
+  });
+
+  test("名前にしまう命令は 取る→しまう の2回に分かれる", async ({ page }) => {
+    const errors = collectPageErrors(page);
+    await gotoAndWaitForPyodide(page);
+
+    await page
+      .locator("button.preset", { hasText: /^n = 4/ })
+      .first()
+      .click();
+    await expect(page.locator("textarea")).toHaveValue(/n = 4/);
+    await expect(page.locator(".tok__val", { hasText: "total" })).toBeVisible();
+
+    const forward = page.locator("button:has-text('1つ進む ▶')");
+    const progress = page.locator(".player-controls__progress");
+    const note = page.locator(".vm-stage__current-note");
+
+    // 3コマ目が STORE_NAME の「一番上を取る」。
+    for (let i = 0; i < 3; i++) {
+      await forward.click();
+      await expect(progress).toContainText(new RegExp(`^${i + 1} \\/`));
+    }
+    await expect(note).toHaveText("一番上を取る");
+    await expect(page.locator(".stack-machine__plate--held")).toHaveText(["4"]);
+    // まだ名前の置き場には入っていない。
+    await expect(page.locator(".stack-machine__name")).toHaveCount(0);
+
+    await forward.click();
+    await expect(note).toHaveText("n にしまう");
+    await expect(page.locator(".stack-machine__name--touched")).toHaveText("n4");
+    await expect(page.locator(".stack-machine__plate--held")).toHaveCount(0);
 
     expect(errors).toHaveLength(0);
   });
