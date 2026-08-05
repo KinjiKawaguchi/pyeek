@@ -14,6 +14,8 @@
   --plate-border: #a25a12;
   --plate-ink: var(--ink);
   --pile-min-height: 210px;
+  /* 皿が大きいぶん、手元の段も高く取る。 */
+  --hand-min-height: 102px;
 }
 
 .section .stacking__label {

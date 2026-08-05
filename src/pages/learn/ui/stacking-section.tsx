@@ -2,33 +2,27 @@
 
 import { useEffect, useState } from "react";
 import { StackMachineView } from "@/widgets/stack-machine-view";
-import { STACK_STEPS } from "../config/steps";
+import { STACKING_FRAMES, STACKING_START } from "../model/stacking-frames";
 import "./stacking-section.css";
 
-const STEP_INTERVAL_MS = 900;
-
-// 同じ値が積まれることがあるので、底からの位置を id にする。
-// 上下の反転は表示側が担うため、ここでは並べ替えない。
-const PILES = STACK_STEPS.map((step) => ({
-  ...step,
-  plates: step.stack.map((value, index) => ({ id: `cell-${index}`, label: value })),
-}));
+// 一コマで一つしか動かないので、命令ごとに送っていたときより短くてよい。
+const FRAME_INTERVAL_MS = 800;
 
 // 三つめの続き。命令の列を上から実行すると、途中の値を置く場所が要ることが
 // 見えてくる。積み上がる様子は動かして見せる。
 export function StackingSection() {
-  const [shownSteps, setShownSteps] = useState(0);
+  const [shownFrames, setShownFrames] = useState(0);
 
   useEffect(() => {
-    if (shownSteps === 0 || shownSteps >= PILES.length) {
+    if (shownFrames === 0 || shownFrames >= STACKING_FRAMES.length) {
       return;
     }
-    const timer = setTimeout(() => setShownSteps((prev) => prev + 1), STEP_INTERVAL_MS);
+    const timer = setTimeout(() => setShownFrames((prev) => prev + 1), FRAME_INTERVAL_MS);
     return () => clearTimeout(timer);
-  }, [shownSteps]);
+  }, [shownFrames]);
 
-  const currentStep = shownSteps > 0 ? PILES[shownSteps - 1] : null;
-  const hasFinished = shownSteps >= PILES.length;
+  const currentFrame = shownFrames > 0 ? STACKING_FRAMES[shownFrames - 1] : null;
+  const hasFinished = shownFrames >= STACKING_FRAMES.length;
 
   return (
     <section className="section" aria-label="出したものは、どこに出すのか">
@@ -42,28 +36,19 @@ export function StackingSection() {
       </p>
 
       <div className="stacking__stage">
-        <StackMachineView
-          stack={currentStep?.plates ?? []}
-          names={currentStep?.variables ?? STACK_STEPS[0]?.variables ?? []}
-          // 積んだ直後の一枚だけを目立たせる。教科書は一段ずつしか進まない。
-          freshCount={currentStep && currentStep.plates.length > 0 ? 1 : 0}
-          touchedName={currentStep?.touchedName ?? undefined}
-          calculation={currentStep?.calculation ?? undefined}
-        />
-        <p className="stacking__label">
-          {currentStep ? currentStep.label : "まだ何も積まれていません"}
-        </p>
+        <StackMachineView frame={currentFrame ?? STACKING_START} />
+        <p className="stacking__label">{(currentFrame ?? STACKING_START).label}</p>
       </div>
 
-      {shownSteps === 0 ? (
-        <button type="button" className="section__button" onClick={() => setShownSteps(1)}>
+      {shownFrames === 0 ? (
+        <button type="button" className="section__button" onClick={() => setShownFrames(1)}>
           上から順に実行する
         </button>
       ) : null}
 
       {hasFinished ? (
         <div className="stacking__after">
-          <button type="button" className="section__button" onClick={() => setShownSteps(1)}>
+          <button type="button" className="section__button" onClick={() => setShownFrames(1)}>
             もう一度見る
           </button>
           <p className="section__closing">
