@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.1](https://github.com/KinjiKawaguchi/pyeek/compare/v2.0.0...v2.0.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* **deps:** update dependencies ([#62](https://github.com/KinjiKawaguchi/pyeek/issues/62)) ([cc98ea9](https://github.com/KinjiKawaguchi/pyeek/commit/cc98ea9e2f7d3b841411b1e32722bd9c5528db50))
+
 ## [2.0.0](https://github.com/KinjiKawaguchi/pyeek/compare/v1.8.0...v2.0.0) (2026-08-04)
 
 
