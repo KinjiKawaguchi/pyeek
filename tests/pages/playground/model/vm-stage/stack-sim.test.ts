@@ -57,6 +57,88 @@ describe("simulateStack", () => {
     );
     expect(loadNStep && labelsOf(loadNStep.stackAfter)).toEqual(["2", "3", "4"]);
   });
+
+  // 評価スタックだけを描くと、STORE で消えた値が LOAD で湧いて出るように
+  // 見えてしまう。名前の置き場を別に持っていることを固定する。
+  it("STORE した値が名前の側に残り、LOAD でそこから取り出されること", () => {
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+
+    const store = result.steps.find((step) => step.instr.opname.startsWith("STORE_"));
+    expect(store?.variables).toEqual([{ name: "n", value: "4" }]);
+    // しまった直後、その値はスタックから消えている
+    expect(labelsOf(store?.stackAfter ?? [])).toEqual([]);
+
+    const load = result.steps.find((step) => step.instr.opname.startsWith("LOAD_NAME"));
+    // 名前から取り出した値がスタックに現れる
+    expect(labelsOf(load?.stackAfter ?? [])).toContain("4");
+    expect(load?.variables).toEqual([{ name: "n", value: "4" }]);
+
+    const last = result.steps.at(-1);
+    expect(last?.variables).toEqual([
+      { name: "n", value: "4" },
+      { name: "total", value: "14" },
+    ]);
+  });
+
+  // スタックの前後を見比べても「何と何から」その値になったのかは読めない。
+  it("二項演算はどの値からどの値になったかを式として持つこと", () => {
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+
+    const calculations = result.steps
+      .filter((step) => step.calculation)
+      .map((step) => step.calculation);
+
+    expect(calculations).toEqual([
+      { left: "3", operator: "*", right: "4", result: "12" },
+      { left: "2", operator: "+", right: "12", result: "14" },
+    ]);
+  });
+
+  it("値が定まらない演算では計算を持たないこと", () => {
+    // 中身の分からない名前どうしの計算は、式が積まれるだけで計算は起きない
+    const instrs: Instr[] = [
+      {
+        offset: 0,
+        opname: "LOAD_NAME",
+        arg: 0,
+        argrepr: "a",
+        positions: null,
+        isJumpTarget: false,
+        isJump: false,
+        jumpTarget: null,
+        stackEffect: null,
+      },
+      {
+        offset: 2,
+        opname: "LOAD_NAME",
+        arg: 1,
+        argrepr: "b",
+        positions: null,
+        isJumpTarget: false,
+        isJump: false,
+        jumpTarget: null,
+        stackEffect: null,
+      },
+      {
+        offset: 4,
+        opname: "BINARY_OP",
+        arg: 0,
+        argrepr: "+",
+        positions: null,
+        isJumpTarget: false,
+        isJump: false,
+        jumpTarget: null,
+        stackEffect: null,
+      },
+    ];
+    const opaque = simulateStack(instrs);
+    expect(opaque.ok).toBe(true);
+    if (!opaque.ok) return;
+    expect(opaque.steps.at(-1)?.calculation).toBeUndefined();
+    expect(labelsOf(opaque.steps.at(-1)?.stackAfter ?? [])).toEqual(["a + b"]);
+  });
 });
 
 describe("simulateStack の for ループ再生", () => {

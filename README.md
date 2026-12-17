@@ -53,7 +53,7 @@ pnpm test:python         # uv run pytest tests/python/（pyeek_core.py のスナ
 
 Next.js（App Router）+ TypeScript。ディレクトリ構成は
 [Feature-Sliced Design](https://feature-sliced.design/) v2.1
-（`src/{app,pages,entities,shared}`。widgets 層は無い）。
+（`src/{app,pages,widgets,entities,shared}`）。
 
 ```
 src/
@@ -61,6 +61,7 @@ src/
 ├── pages/home/                   # 入口（/）。教科書とプレイグラウンドへ分岐する
 ├── pages/learn/                  # 教科書（/learn）。固定の題材で流れを追う。Pyodide 不要
 ├── pages/playground/             # プレイグラウンド（/playground）。4段が同居
+├── widgets/stack-machine-view/   # 評価スタックと名前の置き場。learn と playground が共有
 ├── entities/source-link/   # ドメインモデル: SrcRange/Token/AstNode/Instr の対応関係
 └── shared/api/             # Pyodide とのブリッジ（PyeekBridge）
 ```
