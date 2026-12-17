@@ -5,6 +5,7 @@ import { codePathKey, flattenCodeObjs, instrRange } from "@/entities/source-link
 import { StackMachineView } from "@/widgets/stack-machine-view";
 import { easyOpLabel } from "../../config/bytecode-stage/labels";
 import { useAnalysis } from "../../model/analysis-store";
+import { toPlaybackFrames } from "../../model/vm-stage/playback-frames";
 import { simulateStack } from "../../model/vm-stage/stack-sim";
 import "./vm-stage.css";
 import { PlayerControls } from "./player-controls";
@@ -110,6 +111,9 @@ export function VmStage() {
     [activeEntry],
   );
   const steps = useMemo(() => (simResult?.ok ? simResult.steps : []), [simResult]);
+  // 送りの単位は命令ではなくコマ。命令ひとつを一手にすると、取る・計算する・
+  // 積む・しまうが同時に起きて、どれが原因でどれが結果なのかが読めない。
+  const frames = useMemo(() => toPlaybackFrames(steps), [steps]);
 
   // activeKeyが切り替わった直前レンダーとの比較でのみリセットする
   // （Reactの「前回レンダーの情報を保持する」パターン。エフェクトを使わない
@@ -120,8 +124,8 @@ export function VmStage() {
     dispatch({ type: "reset-playback" });
   }
 
-  const isPlaying = autoPlayRequested && currentIndex < steps.length - 1;
-  const currentStep = currentIndex >= 0 ? (steps[currentIndex] ?? null) : null;
+  const isPlaying = autoPlayRequested && currentIndex < frames.length - 1;
+  const current = currentIndex >= 0 ? (frames[currentIndex] ?? null) : null;
 
   // currentIndexを動かす操作（送り・戻し・自動再生）をすべてここに集約し、
   // 表示ステップの切り替えと段間ハイライト(selectedRange)の更新を同じ
@@ -131,13 +135,13 @@ export function VmStage() {
   const advanceTo = useCallback(
     (next: number, { stopAutoPlay }: { stopAutoPlay: boolean }) => {
       dispatch(stopAutoPlay ? { type: "step-to", index: next } : { type: "move-to", index: next });
-      const step = next >= 0 ? (steps[next] ?? null) : null;
-      const range = step ? instrRange(step.instr) : null;
+      const target = next >= 0 ? (frames[next] ?? null) : null;
+      const range = target ? instrRange(target.step.instr) : null;
       if (range) {
         setSelectedRange(range);
       }
     },
-    [steps, setSelectedRange],
+    [frames, setSelectedRange],
   );
 
   useEffect(() => {
@@ -196,17 +200,8 @@ export function VmStage() {
     );
   }
 
-  const stack = currentStep?.stackAfter ?? [];
-  // 次に何枚取られるかを先に見せる。スタックは上から取る場所なので、
-  // 消えたあとに知らせても因果が追えない。
-  const nextStep = steps[currentIndex + 1];
-  // STORE / LOAD で値が名前とのあいだを行き来したことを示す。
-  const touchedName = currentStep?.instr.opname.match(/^(STORE|LOAD)_/)
-    ? currentStep.instr.argrepr
-    : undefined;
-
   const handleTogglePlay = () => {
-    if (currentIndex >= steps.length - 1) {
+    if (currentIndex >= frames.length - 1) {
       // 完走後の「▶ 再生」は最初から再生し直す
       dispatch({ type: "replay" });
       return;
@@ -215,7 +210,7 @@ export function VmStage() {
   };
 
   const handleStepForward = () => {
-    advanceTo(Math.min(currentIndex + 1, steps.length - 1), { stopAutoPlay: true });
+    advanceTo(Math.min(currentIndex + 1, frames.length - 1), { stopAutoPlay: true });
   };
 
   const handleStepBack = () => {
@@ -243,7 +238,7 @@ export function VmStage() {
       ) : null}
       <PlayerControls
         currentIndex={currentIndex}
-        stepCount={steps.length}
+        frameCount={frames.length}
         isPlaying={isPlaying}
         onTogglePlay={handleTogglePlay}
         onStepBack={handleStepBack}
@@ -252,32 +247,24 @@ export function VmStage() {
       />
       <div className="vm-stage__body">
         <div className="vm-stage__current">
-          {currentStep ? (
+          {current ? (
             <>
               <span className="vm-stage__current-op">
                 {state.mode === "easy"
-                  ? easyOpLabel(currentStep.instr.opname)
-                  : currentStep.instr.opname}
+                  ? easyOpLabel(current.step.instr.opname)
+                  : current.step.instr.opname}
               </span>
-              <span className="vm-stage__current-note">{currentStep.note}</span>
-              {jumpBadge(currentStep)}
-              {currentStep.iteration != null ? (
-                <span className="vm-stage__iteration-badge">{currentStep.iteration}周目</span>
+              <span className="vm-stage__current-note">{current.frame.label}</span>
+              {current.isLastOfStep ? jumpBadge(current.step) : null}
+              {current.isLastOfStep && current.step.iteration != null ? (
+                <span className="vm-stage__iteration-badge">{current.step.iteration}周目</span>
               ) : null}
             </>
           ) : (
             <span className="vm-stage__current-note">▶ を押すと実行が始まります</span>
           )}
         </div>
-        <StackMachineView
-          stack={stack}
-          names={currentStep?.variables ?? []}
-          freshCount={currentStep?.pushedCount ?? 0}
-          poppingCount={nextStep?.poppedCount ?? 0}
-          touchedName={touchedName}
-          calculation={currentStep?.calculation}
-          emptyLabel="（スタックは空）"
-        />
+        <StackMachineView frame={current?.frame ?? null} emptyLabel="（スタックは空）" />
       </div>
     </section>
   );

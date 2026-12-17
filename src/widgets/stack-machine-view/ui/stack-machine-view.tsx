@@ -1,25 +1,22 @@
-import type { NameBinding, StackCalculation, StackPlate } from "../model/stack-plate";
+import type { StackFrame, StackFrameKind } from "../model/stack-frame";
 import "./stack-machine-view.css";
 
 export interface StackMachineViewProps {
-  // 積まれているもの。配列の末尾が一番上。
-  stack: readonly StackPlate[];
-  // 名前にしまわれているもの。
-  names: readonly NameBinding[];
-  // 直前の動きでできた値の数。上から数える。
-  freshCount?: number;
-  // 次の動きで取られる値の数。上から数える。消えたあとに知らせても
-  // 因果が追えないので、先に示すために受け取る。
-  poppingCount?: number;
-  // 直前の動きで中身が出入りした名前。
-  touchedName?: string;
-  // 直前の動きで行われた計算。
-  calculation?: StackCalculation;
+  // いま見せているコマ。null なら、まだ何も始まっていない。
+  frame: StackFrame | null;
   // 積まれているものが無いときに出す文言。場面によって言い方が変わる。
   emptyLabel?: string;
   // 名前が一つも無いときに出す文言。
   emptyNamesLabel?: string;
 }
+
+// 手元にあるものの呼び名は、そこへ来た経緯で変わる。取ったのか、名前から
+// 出したのか、計算してできたのか。同じ「手元」でも意味が違う。
+const HAND_LABELS: Partial<Record<StackFrameKind, string>> = {
+  take: "取り出したもの",
+  load: "名前から出したもの",
+  compute: "計算してできたもの",
+};
 
 // 評価スタックと名前の置き場を並べて描く。
 //
@@ -27,58 +24,70 @@ export interface StackMachineViewProps {
 // 値の置き場が二つあることは、この画面がまず伝えるべきことなので、二つを
 // 分けられない一組として扱う。
 //
+// 積み上がる場所と名前の置き場のあいだには、値が宙に浮いている一瞬がある。
+// そこを飛ばすと、取ったものが消えて別の値が現れたようにしか見えない。
+// 手元の段はそのための場所。
+//
 // 色や大きさは呼び出し側が CSS 変数で決める（--plate-bg など）。教科書と
 // プレイグラウンドでは求められる密度が違うため、見た目はここで固定しない。
 export function StackMachineView({
-  stack,
-  names,
-  freshCount = 0,
-  poppingCount = 0,
-  touchedName,
-  calculation,
+  frame,
   emptyLabel = "（空）",
   emptyNamesLabel = "（まだ空）",
 }: StackMachineViewProps) {
+  const stack = frame?.stack ?? [];
+  const held = frame?.held ?? [];
+  const names = frame?.names ?? [];
+  const freshCount = frame?.freshCount ?? 0;
+  const calculation = frame?.calculation;
+  const touchedName = frame?.touchedName;
+  const handLabel = frame ? HAND_LABELS[frame.kind] : undefined;
+
   // 表示は上下が逆。配列の末尾が一番上に来る。
   const plates = [...stack].reverse();
 
   return (
     <div className="stack-machine">
       <div className="stack-machine__pile-area">
+        <div className="stack-machine__hand" aria-live="polite">
+          {held.length > 0 ? (
+            <p className="stack-machine__hand-label">{handLabel ?? "手元"}</p>
+          ) : null}
+          <div className="stack-machine__hand-row">
+            {held.map((plate) => (
+              <span className="stack-machine__plate stack-machine__plate--held" key={plate.id}>
+                {plate.label}
+              </span>
+            ))}
+            {calculation ? (
+              <p className="stack-machine__calculation">
+                <span className="stack-machine__operand">{calculation.left}</span>
+                <span className="stack-machine__operator">{calculation.operator}</span>
+                <span className="stack-machine__operand">{calculation.right}</span>
+                <span className="stack-machine__equals">=</span>
+                <span className="stack-machine__result">{calculation.result}</span>
+              </p>
+            ) : null}
+          </div>
+        </div>
+
         <div className="stack-machine__pile" aria-live="polite">
           {plates.length === 0 ? (
             <p className="stack-machine__empty">{emptyLabel}</p>
           ) : (
-            plates.map((plate, position) => {
-              // 今できた値であり、かつ次に取られる値でもあることがある。
-              // 片方だけを示すと、次に消える範囲が実際より狭く見えてしまう。
-              const isFresh = position < freshCount;
-              const isNext = position < poppingCount;
-              // ラベルは取られる範囲の一番下に一つだけ置く。
-              const isTakeLabel = isNext && position === poppingCount - 1;
-              return (
-                <span
-                  className={`stack-machine__plate${isFresh ? " stack-machine__plate--fresh" : ""}${
-                    isNext ? " stack-machine__plate--next" : ""
-                  }${isTakeLabel ? " stack-machine__plate--take" : ""}`}
-                  key={plate.id}
-                >
-                  {plate.label}
-                </span>
-              );
-            })
+            plates.map((plate, position) => (
+              <span
+                className={`stack-machine__plate${
+                  position < freshCount ? " stack-machine__plate--fresh" : ""
+                }`}
+                key={plate.id}
+              >
+                {plate.label}
+              </span>
+            ))
           )}
         </div>
         <p className="stack-machine__pile-label">計算の途中を置く場所</p>
-        {calculation ? (
-          <p className="stack-machine__calculation">
-            <span className="stack-machine__operand">{calculation.left}</span>
-            <span className="stack-machine__operator">{calculation.operator}</span>
-            <span className="stack-machine__operand">{calculation.right}</span>
-            <span className="stack-machine__equals">=</span>
-            <span className="stack-machine__result">{calculation.result}</span>
-          </p>
-        ) : null}
       </div>
 
       <div className="stack-machine__names">
